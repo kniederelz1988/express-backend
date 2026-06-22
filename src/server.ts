@@ -43,10 +43,10 @@ app.get('/health', (_req, res) => {
 
 app.get('/greet/:name', (req, res) => {
     const { name } = req.params
-    const { lang } = req.query
+    const { lang, shout } = req.query
 
     const greeting = (lang === 'en') ? "Welcome" : "Willkommen"
-    const message = `Hi, ${name}! ${greeting}.`
+    const message = `Hi, ${name}! ${ shout == "true" ? greeting.toUpperCase() : greeting}.`
 
     res.status(200).json( {
         message: message

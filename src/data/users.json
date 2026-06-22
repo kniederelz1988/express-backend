@@ -1,30 +1,30 @@
 [
   {
-    "id": "u001",
+    "id": "0",
     "username": "novafox",
     "fullName": "Avery Bennett",
     "profileDescription": "Frontend developer who enjoys creating accessible web applications and exploring new UI design trends."
   },
   {
-    "id": "u002",
+    "id": "1",
     "username": "pixelpilot",
     "fullName": "Jordan Kim",
     "profileDescription": "Digital artist and hobby photographer with a passion for travel and urban landscapes."
   },
   {
-    "id": "u003",
+    "id": "2",
     "username": "datasage",
     "fullName": "Morgan Patel",
     "profileDescription": "Data analyst focused on turning complex datasets into actionable business insights."
   },
   {
-    "id": "u004",
+    "id": "3",
     "username": "codewanderer",
     "fullName": "Taylor Rivera",
     "profileDescription": "Full-stack engineer who loves open-source projects, automation, and learning new technologies."
   },
   {
-    "id": "u005",
+    "id": "4",
     "username": "bookbyte",
     "fullName": "Casey Thompson",
     "profileDescription": "Technical writer and avid reader who enjoys simplifying complex topics for broad audiences."
