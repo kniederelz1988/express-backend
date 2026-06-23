@@ -150,6 +150,11 @@ app.post('/auth/logout', (req, res) => {
         return res.status(401).json({ "error": "Not signed in" })
     }
 
+    res.clearCookie('sessionId', {
+        httpOnly: true,
+        secure: false,
+        sameSite: 'lax'
+    })
     res.status(200).json({ "success": true, "message": "Logged out" })
 })
 app.get('/me', (req, res) => {
@@ -183,7 +188,7 @@ app.get('/tweets/all', checkAuth, (req: AuthenticatedRequest, res: Response) => 
 app.delete('/tweets/:id', checkAuth, canDeleteTweet, (req: CanDeleteTweetRequest, res: Response) => {
     const tIndex = tweets.findIndex(t => t.id == req.tweet?.id)
     tweets.splice(tIndex, 1)
-    
+
     res.status(200).json({ "success": true })
 })
 
