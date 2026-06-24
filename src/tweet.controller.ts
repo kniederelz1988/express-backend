@@ -7,7 +7,7 @@ export async function getTweet(req: Request, res: Response, next: NextFunction) 
 
         const tweetIdInt = parseInt(tweetId as string) ?? null
         if (tweetIdInt === null) {
-            return res.status(404)
+            return res.status(400)
                 .json({ message: "Tweet id is not valid" })
         }
 
@@ -36,8 +36,8 @@ export async function createTweet(req: Request, res: Response, next: NextFunctio
         const { message } = req.body
 
         if (!message) {
-            return res.status(404)
-                .json({ message: "Message or Author not valid" })
+            return res.status(400)
+                .json({ message: "Message not valid" })
         }
 
         const tweet = await createTweetService(message, "dummyauthor")
@@ -52,15 +52,14 @@ export async function deleteTweet(req: Request, res: Response, next: NextFunctio
 
         const tweetIdInt = parseInt(tweetId as string) ?? null
         if (tweetIdInt === null) {
-            return res.status(404)
+            return res.status(400)
                 .json({ message: "Tweet id is not valid" })
         }
 
         const tweet = await deleteTweetService(tweetIdInt)
-        console.log(tweet)
         if (!tweet) {
             return res.status(404)
-                .json({ message: "Tweet could not be deleted. Maybe the id was not a valid tweet id?" })
+                .json({ message: "Tweet does not exist" })
         }
 
         res.json({ message: "Tweet deleted", tweet: tweet })

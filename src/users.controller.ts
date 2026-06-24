@@ -16,7 +16,7 @@ export async function getUserByUsername(req: Request, res: Response, next: NextF
     
             const usernameStr = username as string
             if (!usernameStr) {
-                return res.status(404)
+                return res.status(400)
                     .json({ message: "Username is not valid" })
             }
     
