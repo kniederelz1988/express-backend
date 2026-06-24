@@ -1,0 +1,4 @@
+[ 
+    { "id": 0, "text": "Hello World!", "author": "alice" },
+    { "id": 1, "text": "This is an example tweet. Lorem ipsum...", "author": "alice" }
+]
