@@ -1,4 +1,4 @@
-import userData from './data/users.json' with { type: 'json' }
+import userData from '../data/users.json' with { type: 'json' }
 
 type User = {
     id: string,

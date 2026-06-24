@@ -1,4 +1,4 @@
-import tweetData from './data/tweets.json' with { type: 'json' }
+import tweetData from '../data/tweets.json' with { type: 'json' }
 
 type Username = string
 
@@ -9,14 +9,14 @@ type Tweet = {
 }
 const tweets: Tweet[] = Array.from(tweetData)
 
-export async function getTweetsAll() {
+async function getTweetsAll() {
     return tweets
 }
-export async function getTweetById(id: number) {
+async function getTweetById(id: number) {
     return tweets.find(t => t.id == id) ?? null
 }
 
-export async function createTweet(text: string, author: Username) {
+async function createTweet(text: string, author: Username) {
     const currentId = tweets[tweets.length - 1]?.id ?? -1
 
     const tweet = {
@@ -28,10 +28,17 @@ export async function createTweet(text: string, author: Username) {
 
     return tweet
 }
-export async function deleteTweet(id: number) {
+async function deleteTweet(id: number) {
     const tIndex = tweets.findIndex(t => t.id == id)
     if (tIndex === -1)
         return null
 
-    return tweets.splice(tIndex, 1)[0] ?? null
+    return tweets.splice(tIndex, 1).length > 0
+}
+
+export default {
+    getTweetsAll,
+    getTweetById,
+    createTweet,
+    deleteTweet
 }
