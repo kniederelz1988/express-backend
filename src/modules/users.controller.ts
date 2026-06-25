@@ -4,28 +4,20 @@ import { NotFoundError } from "./errors/GlobalsErrors.js";
 import { UserDataInvalidError } from "./errors/UserErrors.js";
 
 export async function getUsers(req: Request, res: Response, next: NextFunction) {
-    try {
-        const tweets = await getUsersService()
-        res.json(tweets)
-    } catch (err) {
-        next(err)
-    }
+    const tweets = await getUsersService()
+    res.json(tweets)
 }
 
 export async function getUserByUsername(req: Request, res: Response, next: NextFunction) {
-    try {
-        const { username } = req.params
+    const { username } = req.params
 
-        const usernameStr = username as string
-        if (!usernameStr)
-            throw new UserDataInvalidError("Username is not valid")
+    const usernameStr = username as string
+    if (!usernameStr)
+        throw new UserDataInvalidError("Username is not valid")
 
-        const user = await getUserByUsernameService(usernameStr)
-        if (!user)
-            throw new NotFoundError("User does not exist")
+    const user = await getUserByUsernameService(usernameStr)
+    if (!user)
+        throw new NotFoundError("User does not exist")
 
-        res.json(user)
-    } catch (err) {
-        next(err)
-    }
+    res.json(user)
 }

@@ -6,6 +6,7 @@ const handleUserErrors = (err: Error, req: Request, res: Response, next: NextFun
         return res.status(400)
             .json({ message: err.message })
     }
+    
     next(err)
 }
 
