@@ -1,4 +1,5 @@
 import tweetData from '../data/tweets.json' with { type: 'json' }
+import { TweetNotFoundError } from "./errors/TweetErrors.js"
 
 type Username = string
 
@@ -31,9 +32,9 @@ async function createTweet(text: string, author: Username) {
 async function deleteTweet(id: number) {
     const tIndex = tweets.findIndex(t => t.id == id)
     if (tIndex === -1)
-        return null
+        throw new TweetNotFoundError()
 
-    return tweets.splice(tIndex, 1).length > 0
+    tweets.splice(tIndex, 1).length > 0
 }
 
 export default {

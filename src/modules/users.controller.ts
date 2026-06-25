@@ -1,5 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import { getUsers as getUsersService, getUserByUsername as getUserByUsernameService } from "./users.service.js";
+import { NotFoundError } from "./errors/GlobalsErrors.js";
+import { UserDataInvalidError } from "./errors/UserErrors.js";
 
 export async function getUsers(req: Request, res: Response, next: NextFunction) {
     try {
@@ -12,22 +14,18 @@ export async function getUsers(req: Request, res: Response, next: NextFunction) 
 
 export async function getUserByUsername(req: Request, res: Response, next: NextFunction) {
     try {
-            const { username } = req.params
-    
-            const usernameStr = username as string
-            if (!usernameStr) {
-                return res.status(400)
-                    .json({ message: "Username is not valid" })
-            }
-    
-            const user = await getUserByUsernameService(usernameStr)
-            if (!user) {
-                return res.status(404)
-                    .json({ message: "User does not exist" })
-            }
-    
-            res.json(user)
-        } catch (err) {
-            next(err)
-        }
+        const { username } = req.params
+
+        const usernameStr = username as string
+        if (!usernameStr)
+            throw new UserDataInvalidError("Username is not valid")
+
+        const user = await getUserByUsernameService(usernameStr)
+        if (!user)
+            throw new NotFoundError("User does not exist")
+
+        res.json(user)
+    } catch (err) {
+        next(err)
+    }
 }
