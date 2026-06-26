@@ -3,6 +3,9 @@ import { Request, Response, NextFunction } from "express"
 import tweetService from "@features/tweet/tweet.service.js"
 import { AuthenticatedRequest } from "@features/auth/types/AuthTypes.js"
 
+/**
+ * Return a single tweet by id.
+ */
 export async function getTweet(req: Request, res: Response, next: NextFunction) {
     const { tweetId } = req.params
 
@@ -18,11 +21,17 @@ export async function getTweet(req: Request, res: Response, next: NextFunction) 
 
     res.json({ tweets: tweet })
 }
+/**
+ * Return all tweets.
+ */
 export async function getAllTweets(_req: Request, res: Response, next: NextFunction) {
     const tweets = await tweetService.getTweetsAll()
     res.json({ tweets: tweets })
 }
 
+/**
+ * Create a new tweet for the authenticated user.
+ */
 export async function createTweet(req: AuthenticatedRequest, res: Response, next: NextFunction) {
     const { message } = req.body as { message: string }
 
@@ -37,6 +46,10 @@ export async function createTweet(req: AuthenticatedRequest, res: Response, next
     const tweet = await tweetService.createTweet(message, req.session.username)
     res.json({ message: "Tweet created", data: tweet })
 }
+
+/**
+ * Delete a tweet authored by the authenticated user.
+ */
 export async function deleteTweet(req: AuthenticatedRequest, res: Response, next: NextFunction) {
     const { tweetId } = req.params
 

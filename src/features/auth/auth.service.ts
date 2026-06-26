@@ -6,6 +6,11 @@ const userpasswords = new Map<string, string>(
     userData.map(entry => [entry.username, entry.password])
 )
 
+/**
+ * Validate the provided username and password pair.
+ *
+ * Throws SessionDataInvalidError when credentials are invalid.
+ */
 async function checkCredentials(username: string, password: string) {
     const pwd = userpasswords.get(username)
     if (!pwd || pwd !== password)

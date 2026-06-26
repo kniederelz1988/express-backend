@@ -5,6 +5,11 @@ import { AuthenticatedRequest } from "@features/auth/types/AuthTypes.js";
 import authService from "@features/auth/auth.service.js";
 import sessionService from "@features/auth/session.service.js";
 
+/**
+ * Handle user login.
+ *
+ * Validates credentials, creates a session, and sets a session cookie.
+ */
 export async function login(req: Request, res: Response, next: NextFunction) {
     const { username, password } = req.body
 
@@ -18,6 +23,11 @@ export async function login(req: Request, res: Response, next: NextFunction) {
     })
     res.json({ message: "Login succeeded!" })
 }
+/**
+ * Handle user logout.
+ *
+ * Deletes the current session and clears the session cookie.
+ */
 export async function logout(req: AuthenticatedRequest, res: Response, next: NextFunction) {
     const sessionId = req.session!.id
     if (!sessionId) {

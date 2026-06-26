@@ -1,3 +1,6 @@
+/**
+ * User controller handlers for public and authenticated user retrieval.
+ */
 import { NextFunction, Request, Response } from "express";
 
 import userService from "@features/users/users.service.js";
@@ -7,6 +10,9 @@ export async function getUsers(_: Request, res: Response, next: NextFunction) {
     const users = await userService.getUsers()
     res.json({ data: users })
 }
+/**
+ * Return a user profile by username.
+ */
 export async function getUserByUsername(req: Request, res: Response, next: NextFunction) {
     const { username } = req.params as { username: string }
 
@@ -22,6 +28,9 @@ export async function getUserByUsername(req: Request, res: Response, next: NextF
     res.json({ data: user })
 }
 
+/**
+ * Return the authenticated user's profile.
+ */
 export async function getMe(req: AuthenticatedRequest, res: Response, next: NextFunction) {
     const session = req.session
     if (!session) {
