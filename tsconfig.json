@@ -43,6 +43,12 @@
     "skipLibCheck": true,
 
     "resolveJsonModule": true,
-    "esModuleInterop": true
+    "esModuleInterop": true,
+
+    "paths": {
+      "@data/*":        ["./src/data/*"],
+      "@features/*":    ["./src/features/*"],
+      "@errors/*":      ["./src/errors/*"],
+    }
   }
 }

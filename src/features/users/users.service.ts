@@ -1,4 +1,4 @@
-import userData from '../data/users.json' with { type: 'json' }
+import userData from '@data/users.json' with { type: 'json' }
 
 type User = {
     id: string,
@@ -9,9 +9,14 @@ type User = {
 }
 const users: User[] = Array.from(userData)
 
-export async function getUsers() {
+async function getUsers() {
     return users.map(({ password, ...user }) => user);
 }
-export async function getUserByUsername(username: string) {
+async function getUserByUsername(username: string) {
     return users.find(t => t.username == username) ?? null
+}
+
+export default {
+    getUsers,
+    getUserByUsername
 }

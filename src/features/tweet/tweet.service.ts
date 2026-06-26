@@ -1,5 +1,5 @@
-import tweetData from '../data/tweets.json' with { type: 'json' }
-import { TweetNotFoundError } from "./errors/TweetErrors.js"
+import tweetData from '@data/tweets.json' with { type: 'json' }
+import { NotFoundError } from '@features/global.errors.js'
 
 type Username = string
 
@@ -32,7 +32,7 @@ async function createTweet(text: string, author: Username) {
 async function deleteTweet(id: number) {
     const tIndex = tweets.findIndex(t => t.id == id)
     if (tIndex === -1)
-        throw new TweetNotFoundError()
+        throw new NotFoundError("Tweet not found")
 
     tweets.splice(tIndex, 1).length > 0
 }
